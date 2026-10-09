@@ -1,0 +1,25 @@
+---
+import Layout from './Layout.astro';
+interface Props { title: string; description: string; subtitle?: string; }
+const { title, description, subtitle } = Astro.props;
+---
+<Layout title={title} description={description}>
+  <article class="wrap narrow prose">
+    <h1>{title}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    <slot />
+  </article>
+</Layout>
+
+<style>
+  .prose { padding-top: clamp(48px, 8vw, 96px); }
+  h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; }
+  .subtitle { color: var(--text-3); margin-top: 12px; }
+  .prose :global(h2) { font-size: 26px; margin: 48px 0 14px; }
+  .prose :global(p), .prose :global(li) { color: var(--text-2); font-size: 17px; }
+  .prose :global(p + p) { margin-top: 14px; }
+  .prose :global(p:first-of-type) { margin-top: 28px; }
+  .prose :global(strong) { color: var(--text); font-weight: 600; }
+  .prose :global(ul) { padding-left: 22px; display: grid; gap: 12px; margin: 14px 0; }
+  .prose :global(li::marker) { color: var(--lime); }
+</style>

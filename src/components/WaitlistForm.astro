@@ -1,0 +1,117 @@
+---
+import { site } from '../site.config';
+interface Props { source: string; }
+const { source } = Astro.props;
+const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent('PRISM waitlist')}&body=${encodeURIComponent('Please add me to the PRISM waitlist.')}`;
+---
+{site.waitlistLive ? (
+  <form
+    class="waitlist"
+    data-waitlist
+    data-endpoint={`${site.supabaseUrl}/rest/v1/rpc/join_waitlist`}
+    data-key={site.supabaseAnonKey}
+    data-source={source}
+    data-fallback={mailto}
+    novalidate
+  >
+    <label class="sr-only" for={`email-${source}`}>Email address</label>
+    <input
+      id={`email-${source}`}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      placeholder="you@example.com"
+      required
+      maxlength="254"
+    />
+    <!-- Honeypot: people never see or fill this; bots often do. -->
+    <div class="hp" aria-hidden="true">
+      <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <button class="button" type="submit">Join the waitlist</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+) : (
+  <div class="waitlist static">
+    <a class="button" href={mailto}>Join the waitlist</a>
+    <p class="status">Opens an email to {site.contactEmail}.</p>
+  </div>
+)}
+<p class="fine">Launch news only. No spam, and we'll delete your email when you ask.</p>
+
+<script>
+  const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-waitlist]')) {
+    const input = form.querySelector<HTMLInputElement>('input[name=email]')!;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const say = (text: string, ok = false) => {
+      status.textContent = text;
+      status.dataset.ok = String(ok);
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = input.value.trim();
+      if (!EMAIL.test(email) || email.length > 254) {
+        say('That doesn’t look like an email address.');
+        input.focus();
+        return;
+      }
+      const done = () => {
+        form.classList.add('done');
+        input.value = '';
+        say('You’re on the list. We’ll email you when PRISM launches.', true);
+      };
+      // A filled honeypot means a bot: act as if it worked.
+      if ((form.elements.namedItem('website') as HTMLInputElement).value) return done();
+
+      button.disabled = true;
+      say('Adding you…');
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: {
+            apikey: form.dataset.key!,
+            Authorization: `Bearer ${form.dataset.key}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_email: email, p_source: form.dataset.source }),
+        });
+        if (res.ok) return done();
+        if (res.status === 400) say('That doesn’t look like an email address.');
+        else throw new Error(String(res.status));
+      } catch {
+        status.innerHTML = '';
+        status.append('Something went wrong. ');
+        const link = Object.assign(document.createElement('a'), {
+          href: form.dataset.fallback!,
+          textContent: 'Email us instead',
+        });
+        status.append(link, '.');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .waitlist { display: flex; flex-wrap: wrap; gap: 10px; max-width: 460px; }
+  .waitlist.static { flex-direction: column; align-items: flex-start; }
+  input[type='email'] {
+    flex: 1 1 220px; min-height: 48px; padding: 0 18px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); font: 16px var(--font);
+  }
+  input[type='email']::placeholder { color: var(--text-3); }
+  input[type='email']:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  .status { flex-basis: 100%; min-height: 1.5em; font-size: 15px; color: var(--text-2); }
+  .status[data-ok='true'] { color: var(--lime); }
+  .waitlist.static .status { min-height: 0; font-size: 14px; color: var(--text-3); }
+  .fine { margin-top: 6px; font-size: 13px; color: var(--text-3); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

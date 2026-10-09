@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+
+const coachFeatures = (await getCollection('features', (f) => f.data.audience === 'coach'))
+  .sort((a, b) => a.data.order - b.data.order);
+const withShots = coachFeatures.filter((f) => f.data.screenshot);
+const compact = coachFeatures.filter((f) => !f.data.screenshot);
+---
+<Layout title="For coaches" description="PRISM for coaches: post team workouts, see completions, spot athletes who need you, and keep training private where it should be.">
+  <header class="wrap page-head">
+    <p class="eyebrow">For coaches</p>
+    <h1>Coach the whole team.<br /><span class="gradient-text">Notice every athlete.</span></h1>
+    <p class="lede">
+      PRISM gives coaches one place for the week’s workouts, who did them, and who might be
+      heading for trouble, without asking athletes to log anything twice.
+    </p>
+  </header>
+
+  <section class="wrap">
+    {withShots.map((f, i) => <FeatureRow feature={f} flip={i % 2 === 1} />)}
+  </section>
+
+  {compact.length > 0 && (
+    <section class="wrap compact" aria-label="More coach tools">
+      {compact.map((f) => <FeatureCard feature={f} />)}
+    </section>
+  )}
+
+  <section class="wrap privacy-band" aria-labelledby="privacy-title">
+    <div class="band reveal">
+      <h2 id="privacy-title">Athletes stay in control.</h2>
+      <ul>
+        <li><strong>Teammates</strong> see each other’s training status and completed workouts, never raw runs or heart rate.</li>
+        <li><strong>Mileage</strong> appears on leaderboards only for athletes who turn it on.</li>
+        <li><strong>Goal races are private.</strong> Coaches never see them.</li>
+        <li><strong>Maps, routes and GPS</strong> never leave an athlete’s phone.</li>
+      </ul>
+      <a href="/privacy">Read the privacy policy <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section id="waitlist" class="wrap final" aria-labelledby="final-title">
+    <h2 id="final-title">Bring PRISM to your team.</h2>
+    <p class="lede">Join the waitlist and we’ll let you know as soon as teams can sign up.</p>
+    <div class="cta"><CallToAction source="coaches" /></div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding: clamp(48px, 8vw, 96px) var(--gutter) clamp(24px, 4vw, 48px); }
+  h1 { font-size: clamp(42px, 6.6vw, 80px); font-weight: 800; letter-spacing: -0.045em; margin-top: 16px; }
+  .page-head .lede { margin-top: 22px; max-width: 34em; }
+  .compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding-top: 24px; }
+  .privacy-band { padding-top: clamp(72px, 9vw, 120px); }
+  .band { padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: var(--surface); border: 1px solid var(--divider); }
+  .band h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .band ul { margin: 24px 0; padding-left: 20px; display: grid; gap: 12px; color: var(--text-2); }
+  .band li::marker { color: var(--lime); }
+  .band strong { color: var(--text); }
+  .final { padding-top: clamp(72px, 9vw, 120px); }
+  .final h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; letter-spacing: -0.04em; }
+  .final .lede { margin: 16px 0 28px; }
+</style>

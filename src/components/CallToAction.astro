@@ -1,0 +1,23 @@
+---
+// Renders whichever call-to-action site.config.ts selects, so launch day is
+// a one-line change.
+import WaitlistForm from './WaitlistForm.astro';
+import { site } from '../site.config';
+
+interface Props { source: string; }
+const { source } = Astro.props;
+---
+{site.cta === 'waitlist' && <WaitlistForm source={source} />}
+{site.cta === 'testflight' && (
+  <a class="button" href={site.testFlightUrl}>Join the beta on TestFlight</a>
+)}
+{site.cta === 'appstore' && (
+  <a class="appstore" href={site.appStoreUrl} aria-label="Download PRISM on the App Store">
+    <svg viewBox="0 0 120 40" width="150" height="50" aria-hidden="true">
+      <rect width="120" height="40" rx="8" fill="#000" stroke="#a6a6a6" />
+      <path fill="#fff" d="M24.8 20.3c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM22.3 12.8c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.6-.6.7-1.2 1.9-1 3.1 1.1 0 2.3-.6 3-1.5z"/>
+      <text x="36" y="17" fill="#fff" font-size="7" font-family="-apple-system, sans-serif">Download on the</text>
+      <text x="36" y="29" fill="#fff" font-size="12.5" font-weight="600" font-family="-apple-system, sans-serif">App Store</text>
+    </svg>
+  </a>
+)}

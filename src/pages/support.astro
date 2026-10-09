@@ -1,0 +1,60 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site } from '../site.config';
+
+const faqs = [
+  {
+    q: 'Why does PRISM ask for Health access?',
+    a: 'PRISM reads your workouts from Apple Health to calculate training load and race predictions automatically. You can deny this and still use PRISM by logging races yourself.',
+  },
+  {
+    q: 'Can PRISM use my Strava or Garmin runs?',
+    a: 'Yes, through Apple Health. Turn on Health sync in Strava, Garmin Connect or your watch’s app once, and those runs reach PRISM. Runs that arrive from two apps are only counted once. The in-app guide (Settings → How PRISM Works) has step-by-step instructions.',
+  },
+  {
+    q: 'Why does my prediction say “low confidence”?',
+    a: 'PRISM is most confident with a few recent races near the distance you’re looking at. Log any recent races, even old ones, and the estimate will firm up. See how predictions work for the details.',
+    link: { href: '/science', label: 'How predictions work' },
+  },
+  {
+    q: 'How do I reset my password?',
+    a: 'On the sign-in screen, tap “Forgot password?” and follow the email PRISM sends you.',
+  },
+  {
+    q: 'Is my data synced across devices?',
+    a: 'Yes. Once you create an account, your races and goal races sync to every device you sign in on.',
+  },
+  {
+    q: 'How do I delete my account or data?',
+    a: 'In the app, go to Settings → your profile → Delete Account. This permanently deletes your account and its data right away. If you can’t sign in, email us and we’ll delete it for you.',
+  },
+];
+---
+<Prose title="Support" description="Get help with PRISM: Apple Health, predictions, passwords, syncing and deleting your account.">
+  <p class="intro">Help with the PRISM running app. Can’t find your answer? Email us. A real person reads every message.</p>
+  <a class="button" href={`mailto:${site.contactEmail}`}>Email {site.contactEmail}</a>
+
+  <div class="faqs">
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a} {f.link && <a href={f.link.href}>{f.link.label} →</a>}</p>
+      </details>
+    ))}
+  </div>
+</Prose>
+
+<style>
+  .intro { margin-bottom: 24px; }
+  .faqs { margin-top: 48px; display: grid; gap: 12px; }
+  details {
+    background: var(--surface); border: 1px solid var(--divider); border-radius: 16px;
+    padding: 18px 22px;
+  }
+  details[open] { border-color: var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--lime); font-size: 22px; line-height: 1; transition: transform 0.2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin-top: 12px !important; }
+</style>

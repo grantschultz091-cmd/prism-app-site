@@ -1,0 +1,14 @@
+---
+interface Props { status: 'live' | 'beta' | 'soon'; }
+const { status } = Astro.props;
+const label = { live: '', beta: 'Beta', soon: 'Coming soon' }[status];
+---
+{label && <span class:list={['badge', status]}>{label}</span>}
+
+<style>
+  .badge {
+    display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.06em; vertical-align: 2px;
+    color: var(--text); background: var(--surface-raised); border: 1px solid var(--line);
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Phone from '../components/Phone.astro';
+import whatif from '../assets/screens/whatif.png';
+import trainingload from '../assets/screens/trainingload.png';
+
+// Every claim here mirrors the app's code: Predictor.swift, AdvancedPredictor.swift,
+// RaceConditionsModel.swift, TrainingStatusClassifier.swift, LoadEWMA.swift,
+// AgeGrade.swift, BacktestEngine.swift. Update this page when those change.
+const toc = [
+  ['predictions', 'Predictions'],
+  ['ranges', 'Ranges & confidence'],
+  ['training', 'Where training fits'],
+  ['conditions', 'Race conditions'],
+  ['status', 'Training status'],
+  ['age-grading', 'Age grading'],
+  ['testing', 'How we test it'],
+];
+---
+<Layout title="How predictions work" description="How PRISM predicts race times, judges training load, adjusts for race conditions and age-grades results, and how it's tested.">
+  <header class="wrap narrow page-head">
+    <p class="eyebrow">The science</p>
+    <h1>How PRISM predicts your races.</h1>
+    <p class="lede">
+      No black box. Here’s exactly what goes into the number, what doesn’t, and how we check
+      that it’s any good.
+    </p>
+    <nav class="toc" aria-label="On this page">
+      {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  </header>
+
+  <article class="wrap narrow prose">
+    <section id="predictions">
+      <h2>Predictions start with your races</h2>
+      <p>
+        Every race you log becomes a prediction for the distance you’re looking at, using
+        <strong>Riegel’s formula</strong>, the long-standing rule that time grows a little faster
+        than distance:
+      </p>
+      <p class="formula num" aria-label="T2 equals T1 times the quantity D2 over D1, to the power 1.06">
+        T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup>
+      </p>
+      <p>PRISM then blends those per-race predictions, giving each one a weight:</p>
+      <ul>
+        <li>
+          <strong>Recency.</strong> A race loses half its weight every 90 days. Today’s race counts
+          fully, three months ago counts half, six months ago a quarter.
+        </li>
+        <li>
+          <strong>Similar distance.</strong> A 10K says more about your half marathon than an 800m
+          does, so races far from the target distance count for less.
+        </li>
+        <li>
+          <strong>Plausibility.</strong> A result faster than any human has ever run, or slower than
+          a walk, is almost always a mis-tagged distance. It stays in your log but is left out
+          of the prediction.
+        </li>
+      </ul>
+    </section>
+
+    <section id="ranges">
+      <h2>Ranges and confidence</h2>
+      <p>
+        Every prediction comes with a confidence level: <em>low</em>, <em>moderate</em> or
+        <em>high</em>, depending on how many recent, relevant races back it.
+      </p>
+      <p>
+        The range under the number shows how settled the estimate is. With enough history it’s
+        built from how much your prediction has actually moved lately. With less, it’s a simple
+        band that’s wider at lower confidence. Either way, it’s a guide, <strong>not a
+        statistical margin of error</strong>, and the app says so.
+      </p>
+      <p>
+        “Why this number?” lists the races PRISM leaned on most, with plain notes like “Recent”
+        or “Similar distance”.
+      </p>
+    </section>
+
+    <section id="training">
+      <h2>Where training fits, and where it doesn’t</h2>
+      <p>
+        It’s tempting to say “you ran more miles, so you’ll run faster.” We tested exactly that.
+        Replaying real race histories, every training signal we tried <strong>on its own</strong>
+        (mileage, workout quality, load, heart-rate efficiency) made predictions
+        <em>less</em> accurate than race history alone.
+      </p>
+      <p>
+        So race results stay the anchor. PRISM’s headline prediction lets recent training nudge
+        that number only when several signals agree, and only by a capped amount. When your race
+        evidence is strong, training barely moves it. That’s by design.
+      </p>
+      <p>
+        It’s also why the What-if lab has no “run more miles” slider: PRISM won’t show you a number
+        its own testing can’t back.
+      </p>
+    </section>
+
+    <section id="conditions" class="with-shot">
+      <div>
+        <h2>Race conditions</h2>
+        <p>
+          Heat, humidity, wind, rain, hills and surface change what you can run on the day.
+          PRISM’s conditions model is grounded in published running research, and every effect is
+          bounded: <strong>all of them together can never move a prediction by more than
+          6%</strong>.
+        </p>
+        <p>
+          A quick “Hot” tap counts as a guess and gets a smaller effect than full weather
+          numbers. In the What-if lab you can move each slider and see what it costs you in
+          seconds.
+        </p>
+      </div>
+      <Phone src={whatif} alt="The What-if lab showing a 10K prediction 1:47 slower in 82 degree, humid conditions than in ideal ones." width={240} />
+    </section>
+
+    <section id="status" class="with-shot">
+      <div>
+        <h2>Training status</h2>
+        <p>
+          Training status compares your recent, <strong>completed</strong> weeks with your own
+          typical week, using weekly mileage from Apple Health. The week in progress never
+          counts, so a slow Monday can’t make you look like you’re losing fitness.
+        </p>
+        <p>
+          Until you have four completed weeks, PRISM says it’s still building a picture instead
+          of guessing. Daily load uses exponentially weighted averages (the approach described by
+          Williams et al., 2016), which smooth out one unusually big or small day.
+        </p>
+      </div>
+      <Phone src={trainingload} alt="The Training Load screen explaining recent load, typical load and how confident PRISM is." width={240} />
+    </section>
+
+    <section id="age-grading">
+      <h2>Age grading</h2>
+      <p>
+        Age grading answers “how good was that, for my age?” as a percentage of the best time on
+        record for someone your age at that distance. PRISM uses the <strong>2025 USATF masters
+        road tables</strong>, from 5K to the marathon, interpolating between distances the way
+        the tables themselves specify.
+      </p>
+      <p>
+        Track distances and anything outside 5K–marathon aren’t graded. The tables don’t cover
+        them, and PRISM doesn’t show a number it can’t back.
+      </p>
+    </section>
+
+    <section id="testing">
+      <h2>How we test it</h2>
+      <p>
+        Any change to the prediction model is checked with <strong>walk-forward
+        backtests</strong>: replay a runner’s real history and predict each race using
+        <em>only</em> the races and workouts from before that day. The model can’t peek at the
+        answer, because it’s never given it.
+      </p>
+      <p>
+        For your own goal races, PRISM records its race-morning prediction and, afterwards,
+        shows you how close it got. Over time you can see how much to trust it.
+      </p>
+      <p class="note">
+        Predictions estimate what you could run today. They aren’t guarantees. Weather,
+        pacing, and how you feel on the day all matter.
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .page-head { padding-top: clamp(48px, 8vw, 96px); }
+  h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 800; letter-spacing: -0.045em; margin-top: 16px; }
+  .page-head .lede { margin-top: 20px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .toc a {
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; text-decoration: none;
+    color: var(--text); background: var(--surface); border: 1px solid var(--divider);
+  }
+  .toc a:hover { border-color: var(--line); }
+
+  .prose section { padding-top: 72px; }
+  .prose h2 { font-size: clamp(28px, 3.6vw, 38px); margin-bottom: 18px; }
+  .prose p, .prose li { color: var(--text-2); font-size: 18px; }
+  .prose p + p { margin-top: 16px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .prose ul { padding-left: 22px; display: grid; gap: 12px; margin: 16px 0 0; }
+  .prose li::marker { color: var(--lime); }
+  .formula {
+    margin: 22px 0; padding: 22px; text-align: center; border-radius: 16px;
+    font-size: clamp(22px, 3vw, 30px); color: var(--text) !important;
+    background: var(--surface); border: 1px solid var(--divider);
+  }
+  .with-shot { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
+  .note { margin-top: 28px !important; padding: 18px 20px; border-left: 3px solid var(--lime); background: var(--surface); border-radius: 0 12px 12px 0; font-size: 16px !important; }
+  @media (max-width: 720px) {
+    .with-shot { grid-template-columns: 1fr; }
+    .with-shot :global(.phone) { margin: 8px auto 0; }
+  }
+</style>

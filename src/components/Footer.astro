@@ -1,0 +1,39 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <a href="/" class="wordmark gradient-text">PRISM</a>
+      <p class="small">{site.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/coaches">For coaches</a></li>
+        <li><a href="/science">How predictions work</a></li>
+      </ul>
+      <ul>
+        <li><a href="/support">Support</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href={`mailto:${site.contactEmail}`}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal small">
+    © {year} {site.owner}. Apple, Apple Watch and Apple Health are trademarks of Apple Inc.
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--divider); margin-top: 120px; padding: 56px 0 40px; }
+  .grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+  .wordmark { font: 800 20px/1 var(--font-display); letter-spacing: 0.02em; text-decoration: none; }
+  .small { color: var(--text-3); font-size: 14px; margin-top: 10px; }
+  nav { display: flex; gap: 64px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul a { color: var(--text-2); text-decoration: none; font-size: 15px; }
+  ul a:hover { color: var(--text); }
+  .legal { margin-top: 40px; }
+</style>
