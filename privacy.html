@@ -104,7 +104,7 @@
   <div class="wrap">
     <div class="logo">PRISM</div>
     <h1>Privacy Policy</h1>
-    <p class="subtitle">Effective October 23, 2026</p>
+    <p class="subtitle">Effective December 6, 2026</p>
 
     <p>PRISM is a running app for race predictions, training load, and PR tracking. This page explains what it stores, where, and who can see it. The short version: PRISM keeps what it needs to work, shows it only to the people you choose, and never sells it, uses it for ads, or tracks you across other apps.</p>
 
@@ -115,6 +115,16 @@
       <li><strong>These summaries do leave the device:</strong> your training status (for example "productive", with its load ratio), which your teammates and coaches can see; your weekly mileage totals, uploaded only if you turn on "Share weekly miles with my teams" in Settings; and run summaries, uploaded only if you turn on "Share runs with coaches" for a team.</li>
       <li><strong>Run sharing is off until you turn it on, team by team.</strong> For each run in roughly the last six weeks and every run after, PRISM uploads the date and start time, distance, time, pace, average heart rate, elevation gain, and whether it was indoors. Never maps, routes, or GPS. Only the coaches of the teams you turned it on for can see them, and only while you're on that team. Teammates never can. Turning it off for your last team, or leaving that team, deletes every run you shared.</li>
       <li>Health data is never used for advertising or marketing, never sold, and never shared with data brokers.</li>
+    </ul>
+
+    <h2 class="section">Garmin</h2>
+    <p>Connecting Garmin is being tested and is not available to everyone yet. When it is, and only if you choose <strong>Connect Garmin</strong> in Settings, you sign in on Garmin's own page and choose what PRISM may access. PRISM never sees your Garmin password.</p>
+    <ul>
+      <li><strong>What PRISM receives:</strong> a summary of each run you record on your Garmin device after you connect: the date and start time, run type (for example treadmill or trail), distance, time, average and maximum heart rate, elevation gain, and the device name. PRISM does not receive or keep maps, routes, or GPS data from Garmin.</li>
+      <li><strong>Where it is kept:</strong> Garmin sends these summaries to PRISM's server, so, unlike Apple Health data, they are stored in your PRISM account with Supabase. Inside PRISM, Garmin runs follow exactly the same sharing settings as your Apple Health runs, described above: nothing is shared unless you turned that setting on. If a run from Garmin can't be saved right away, PRISM's server holds that one summary for up to 7 days to try again, then deletes it.</li>
+      <li><strong>Sign-in keys:</strong> the access keys Garmin issues for your account are encrypted and stored only on PRISM's server, never in the app, and are used only to receive your runs from Garmin.</li>
+      <li><strong>Your choices:</strong> you can see every Garmin run PRISM stored in the app. You can withdraw your consent at any time by disconnecting: Settings → Garmin → Disconnect removes PRISM's access to your Garmin account and deletes the keys, and you choose whether PRISM also deletes the Garmin runs it stored. Removing PRISM from your Garmin Connect account removes access and deletes those runs. To get a copy of your Garmin data or ask for a correction, email <a href="mailto:grant@prismrunning.com">grant@prismrunning.com</a>; we answer within 30 days.</li>
+      <li>Garmin data is never used for advertising or marketing, never sold, never shared with data brokers, and never used to train or improve AI models. No analytics or AI service processes it. Garmin's own handling of your data is covered by <a href="https://www.garmin.com/privacy/connect">Garmin's privacy notice</a>.</li>
     </ul>
 
     <h2 class="section">What your account stores</h2>
@@ -143,11 +153,11 @@
 
     <h2 class="section">Where it is stored</h2>
     <p>You can sign in with your email address (a password or a one-time code), Sign in with Apple, or Google. With Apple or Google, PRISM receives only your name and email address from them — if you choose Apple's Hide My Email, that's a private relay address that forwards to you — and never your Apple or Google password.</p>
-    <p>Account data is stored with <a href="https://supabase.com">Supabase</a>, our database and sign-in provider, and is sent over encrypted connections. Access rules on the database limit each record to you and the people listed above. PRISM contains no advertising, analytics, or tracking software.</p>
+    <p>Account data is stored with <a href="https://supabase.com">Supabase</a>, our database and sign-in provider, and is sent over encrypted connections. If you connect Garmin, run summaries from Garmin are stored there too (see "Garmin" above). Access rules on the database limit each record to you and the people listed above. PRISM contains no advertising, analytics, or tracking software.</p>
     <p>Push notifications are delivered by Apple Push Notification service, so the text of a notification (for example, the name of the friend who commented and the first part of their comment) passes through Apple to reach your device. Notifications about check-ins never include the note, whether something hurts, or a reply's text — only who checked in or replied. Your weekly recap, streak and run reminders are scheduled on your device and never leave it.</p>
 
     <h2 class="section">Deleting your data</h2>
-    <p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Your data in Apple Health is never affected.</p>
+    <p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
 
     <h2 class="section">Children</h2>
     <p>PRISM is not directed at children under 13 and does not knowingly collect their information.</p>
