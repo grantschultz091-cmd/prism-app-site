@@ -1,19 +1,21 @@
-/* PRISM site — tokens mirror the app's AppTheme colors. */
+/* PRISM site — tokens mirror the app's design system (docs/design-system.md).
+   Flat colour only: no gradients, no glows. Lime marks the one primary
+   action and the one number that matters; everything else is greyscale. */
 :root {
   --bg: #0a0a0a;
-  --surface: #141414;
-  --surface-raised: #1c1c1c;
+  --surface: #111111;
+  --surface-raised: #1c1c1e;
   --divider: #1f1f1f;
-  --line: #2a2a2a;
+  --line: #2c2c2e;
   --text: #ffffff;
-  --text-2: #a1a1a1;
-  --text-3: #8a8a8a;
+  --text-2: #a1a1a6;
+  --text-3: #8a8a8e;
+  --text-4: #3a3a3c;
   --lime: #c6ff00;
-  --green: #7cff4d;
-  --gradient: linear-gradient(90deg, var(--green), var(--lime));
   --radius: 20px;
-  --gutter: clamp(16px, 4vw, 32px);
-  --max: 1120px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --max: 1200px;
+  --section: clamp(88px, 11vw, 120px);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,7 +26,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -45,28 +47,29 @@ a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
 
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
-p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.narrow { max-width: 720px; }
+.narrow { max-width: 760px; }
 
 .eyebrow {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--text-2);
 }
 
-.lede { color: var(--text-2); font-size: clamp(18px, 2vw, 21px); line-height: 1.5; }
-
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.display { font-size: clamp(40px, 6vw, 64px); }
+.lede { color: var(--text-2); font-size: clamp(18px, 1.8vw, 20px); line-height: 1.5; max-width: 34ch; }
 
 .num { font-family: var(--font-round); font-variant-numeric: tabular-nums; }
 
@@ -75,43 +78,49 @@ p { margin: 0; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 52px;
+  padding: 0 24px;
   border-radius: 999px;
   border: 0;
-  background: var(--gradient);
+  background: var(--lime);
   color: #0a0a0a;
-  font: 700 16px/1 var(--font);
+  font: 600 17px/1 var(--font);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
-.button:hover { filter: brightness(1.06); }
+.button:hover { background: #d4ff3d; }
 .button:active { transform: scale(0.97); }
 .button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.button.ghost:hover { border-color: var(--text-3); }
+
+.text-link { color: var(--text); font-weight: 600; text-decoration: none; }
+.text-link:hover { color: var(--lime); }
+
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Scroll-driven reveal: progressive enhancement, never hides content
-   when the browser lacks support or the visitor prefers less motion. */
+/* Scroll-driven reveal for section headings: one 12px fade-up. Progressive
+   enhancement — content is never hidden when the browser lacks support or
+   the visitor prefers less motion. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+    .reveal { animation: reveal 1s linear both; }
+    /* Separate rule so the minifier can't fold the timeline into the shorthand. */
+    body .reveal { animation-timeline: view(); animation-range: entry 0% entry 35%; }
     @keyframes reveal {
-      from { opacity: 0; transform: translateY(32px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: none; }
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   @view-transition { navigation: none; }
 }

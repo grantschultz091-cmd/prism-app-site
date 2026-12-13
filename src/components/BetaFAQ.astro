@@ -1,0 +1,62 @@
+---
+// Questions people ask before joining the beta. Native <details>, no script.
+import { site } from '../site.config';
+
+const faqs = [
+  {
+    q: 'Is it free?',
+    a: 'Yes, during the beta. There are no ads and no in-app purchases. Whatever comes later, race predictions, reading your runs from Apple Health and joining your coach’s team stay free.',
+  },
+  {
+    q: 'What’s TestFlight?',
+    a: 'Apple’s own app for beta testing. You install PRISM through it, and when there’s a new build, TestFlight updates PRISM for you.',
+  },
+  {
+    q: 'Will my data carry over to the App Store version?',
+    a: 'Your races and goal races are saved to your PRISM account, and your runs stay in Apple Health. Sign in with the same account and you pick up where you left off.',
+  },
+  {
+    q: 'Do I need an Apple Watch?',
+    a: 'No. PRISM reads runs from Apple Health, so Garmin, Strava or any app that syncs to Health works. If you have an Apple Watch, PRISM can record runs on it too.',
+  },
+  {
+    q: 'Android?',
+    a: `Not yet. PRISM is iPhone only for now, on iOS ${site.minimumIOS} or later.`,
+  },
+  {
+    q: 'How do I give feedback?',
+    a: `Take a screenshot in PRISM and TestFlight offers to send it to us. Or email ${site.contactEmail}. A real person reads every message.`,
+  },
+  {
+    q: 'I coach a team. Can we use it?',
+    a: 'Yes. Every coach tool is in the beta. Create your team in PRISM, then send your athletes the same beta link.',
+  },
+];
+---
+<section class="wrap faq" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="display reveal">Questions</h2>
+  <div class="list">
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq { margin-top: var(--section); display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
+  .list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; list-style: none; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--text-3); font-size: 24px; font-weight: 400; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  summary:hover { color: var(--lime); }
+  details p { color: var(--text-2); padding: 0 0 24px; max-width: 60ch; font-size: 17px; }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; gap: 24px; } summary { font-size: 18px; } }
+</style>

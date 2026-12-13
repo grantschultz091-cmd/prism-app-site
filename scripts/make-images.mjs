@@ -29,22 +29,17 @@ const phoneCropped = await sharp(phone)
 
 const bg = Buffer.from(`
 <svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="40%" r="55%">
-      <stop offset="0" stop-color="#c6ff00" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="word" x1="0" x2="1">
-      <stop offset="0" stop-color="#7cff4d"/><stop offset="1" stop-color="#c6ff00"/>
-    </linearGradient>
-  </defs>
   <rect width="100%" height="100%" fill="#0a0a0a"/>
-  <rect width="100%" height="100%" fill="url(#glow)"/>
-  <text x="80" y="190" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="2" fill="url(#word)">PRISM</text>
+  <g transform="translate(72 132) scale(0.72)">
+    <polygon points="46.446,17.186 20.529,67.169 58.318,82.302" fill="#C6FF00" stroke="#C6FF00" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="46.446,17.186 58.318,82.302 82.661,55.611" fill="#C6FF00" stroke="#C6FF00" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="45.549" y1="12.267" x2="59.214" y2="87.221" stroke="#0A0A0A" stroke-width="3"/>
+  </g>
+  <text x="140" y="190" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="2" fill="#fff">PRISM</text>
   <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="76" letter-spacing="-3" fill="#fff">
     <tspan x="76" y="300">Know what</tspan><tspan x="76" y="384">you’re ready</tspan><tspan x="76" y="468">to run.</tspan>
   </text>
-  <text x="80" y="540" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#a1a1a1">Race predictions for iPhone · prismrunning.com</text>
+  <text x="80" y="540" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#a1a1a1">Free public beta for iPhone · prismrunning.com</text>
 </svg>`);
 
 await sharp(bg)

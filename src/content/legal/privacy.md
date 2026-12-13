@@ -1,57 +1,68 @@
 ---
 title: Privacy Policy
 description: What PRISM stores, where, who can see it, and how to delete it.
-effective: 2026-10-09
+effective: 2026-12-06
 ---
 
-PRISM is a running app for race predictions, training load, and PR tracking. This page explains what it stores, where, and who can see it. The short version: PRISM keeps what it needs to work, shows it only to the people you choose, and never sells it, uses it for ads, or tracks you across other apps.
+<!-- Copied verbatim from the app repo docs/privacy.html (the copy the app links to). Keep the two in sync. -->
 
-## Apple Health
 
-If you allow it, PRISM reads your workouts, heart rate, and date of birth from Apple Health. It never writes to Apple Health.
+<p>PRISM is a running app for race predictions, training load, and PR tracking. This page explains what it stores, where, and who can see it. The short version: PRISM keeps what it needs to work, shows it only to the people you choose, and never sells it, uses it for ads, or tracks you across other apps.</p>
 
-- **Heart rate and date of birth stay on your iPhone** unless you share runs with a coach (below). They are used on the device to calculate training load and age grading.
-- **These summaries do leave the device:** your training status (for example "productive", with its load ratio), which your teammates and coaches can see; your weekly mileage totals, uploaded only if you turn on "Share weekly miles with my teams" in Settings; and run summaries, uploaded only if you turn on "Share runs with coaches" for a team.
-- **Run sharing is off until you turn it on, team by team.** For each run in roughly the last six weeks and every run after, PRISM uploads the date and start time, distance, time, pace, average heart rate, elevation gain, and whether it was indoors. Never maps, routes, or GPS. Only the coaches of the teams you turned it on for can see them, and only while you're on that team. Teammates never can. Turning it off for your last team, or leaving that team, deletes every run you shared.
-- Health data is never used for advertising or marketing, never sold, and never shared with data brokers.
+<h2>Apple Health</h2>
+<p>If you allow it, PRISM reads your workouts, heart rate, and date of birth from Apple Health. It saves to Apple Health only the runs you record in PRISM, as workouts with their route, and PRISM never uploads your route.</p>
+<ul>
+  <li><strong>Heart rate and date of birth stay on your iPhone</strong> unless you share runs with a coach (below). They are used on the device to calculate training load and age grading.</li>
+  <li><strong>These summaries do leave the device:</strong> your training status (for example "productive", with its load ratio), which your teammates and coaches can see; your weekly mileage totals, uploaded only if you turn on "Share weekly miles with my teams" in Settings; and run summaries, uploaded only if you turn on "Share runs with coaches" for a team.</li>
+  <li><strong>Run sharing is off until you turn it on, team by team.</strong> For each run in roughly the last six weeks and every run after, PRISM uploads the date and start time, distance, time, pace, average heart rate, elevation gain, and whether it was indoors. Never maps, routes, or GPS. Only the coaches of the teams you turned it on for can see them, and only while you're on that team. Teammates never can. Turning it off for your last team, or leaving that team, deletes every run you shared.</li>
+  <li>Health data is never used for advertising or marketing, never sold, and never shared with data brokers.</li>
+</ul>
 
-## What your account stores
+<h2>Garmin</h2>
+<p>Connecting Garmin is being tested and is not available to everyone yet. When it is, and only if you choose <strong>Connect Garmin</strong> in Settings, you sign in on Garmin's own page and choose what PRISM may access. PRISM never sees your Garmin password.</p>
+<ul>
+  <li><strong>What PRISM receives:</strong> a summary of each run you record on your Garmin device after you connect: the date and start time, run type (for example treadmill or trail), distance, time, average and maximum heart rate, elevation gain, and the device name. PRISM does not receive or keep maps, routes, or GPS data from Garmin.</li>
+  <li><strong>Where it is kept:</strong> Garmin sends these summaries to PRISM's server, so, unlike Apple Health data, they are stored in your PRISM account with Supabase. Inside PRISM, Garmin runs follow exactly the same sharing settings as your Apple Health runs, described above: nothing is shared unless you turned that setting on. If a run from Garmin can't be saved right away, PRISM's server holds that one summary for up to 7 days to try again, then deletes it.</li>
+  <li><strong>Sign-in keys:</strong> the access keys Garmin issues for your account are encrypted and stored only on PRISM's server, never in the app, and are used only to receive your runs from Garmin.</li>
+  <li><strong>Your choices:</strong> you can see every Garmin run PRISM stored in the app. You can withdraw your consent at any time by disconnecting: Settings → Garmin → Disconnect removes PRISM's access to your Garmin account and deletes the keys, and you choose whether PRISM also deletes the Garmin runs it stored. Removing PRISM from your Garmin Connect account removes access and deletes those runs. To get a copy of your Garmin data or ask for a correction, email <a href="mailto:grant@prismrunning.com">grant@prismrunning.com</a>; we answer within 30 days.</li>
+  <li>Garmin data is never used for advertising or marketing, never sold, never shared with data brokers, and never used to train or improve AI models. No analytics or AI service processes it. Garmin's own handling of your data is covered by <a href="https://www.garmin.com/privacy/connect">Garmin's privacy notice</a>.</li>
+</ul>
 
-- **Account:** your email address, first and last name, display name, and @username.
-- **Running:** races you log or import (name, distance, time, date), goal races and their prediction history, and your training status.
-- **Social:** friends, teams you join or coach, team workouts and completions, post-workout check-ins you send your coaches (effort, how you felt, soreness, whether something hurts, an optional note) and replies to them, meets your coach schedules and the results they record for you (event, time, place, or did not start / finish), training groups your coach puts you in, and cheers and comments on activities.
-- **Notifications:** a record of activity that concerns you (who cheered or commented on your races, friend requests, workouts from your coach) and whether you've seen it; which notifications you want; and, if you allow notifications, your device's push token.
+<h2>What your account stores</h2>
+<ul>
+  <li><strong>Account:</strong> your email address, first and last name, display name, and @username.</li>
+  <li><strong>Running:</strong> races you log or import (name, distance, time, date), goal races and their prediction history, and your training status.</li>
+  <li><strong>Social:</strong> friends, teams you join or coach, team workouts and completions, post-workout check-ins you send your coaches (effort, how you felt, soreness, whether something hurts, an optional note) and replies to them, meets your coach schedules and the results they record for you (event, time, place, or did not start / finish), training groups your coach puts you in, a 5K pace reference your coach sets for you (and an optional note), and cheers and comments on activities.</li>
+  <li><strong>Notifications:</strong> a record of activity that concerns you (who cheered or commented on your races, friend requests, workouts from your coach, check-ins your athletes send and replies to yours, meet results your coach records, and being made a coach) and whether you've seen it; which notifications you want; and, if you allow notifications, your device's push token.</li>
+</ul>
+<p>Some settings (widget choices, age-grading details, onboarding progress) and your shoes are kept only on your device.</p>
 
-Some settings (widget choices, age-grading details, onboarding progress) and your shoes are kept only on your device.
+<h2>Who can see it</h2>
+<ul>
+  <li><strong>Friends</strong> you accept see your race activity, cheers, and comments in their feed.</li>
+  <li><strong>Teammates and coaches</strong> see your team membership, training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you — coaches do not see them.</li>
+  <li><strong>Coaches only</strong> see the run summaries you choose to share with their team, and whether you share them.</li>
+  <li><strong>Meet results</strong> your coach records are seen by everyone on that team. A result becomes one of your races only if you choose to add it. Leaving the team deletes your meet results on it. Coaches can share a meet recap image; it shows first names and last initials unless the coach turns on full names.</li>
+  <li><strong>Training groups</strong> (like "Varsity" or "JV") are set by your team's coaches. Everyone on the team can see the groups and who is in each. Leaving the team takes you out of its groups.</li>
+  <li><strong>Pace references</strong> — a 5K time your coach sets to pace your workouts — are seen only by you and the coaches of that team. Leaving the team deletes it. Coaches can share a pace sheet (PDF, spreadsheet or image) listing their athletes' target paces.</li>
+  <li><strong>Season plans</strong> (each week's phase, focus and planned miles) are written by coaches and can be read by everyone on the team. Workouts a coach saves as drafts are seen only by that team's coaches until they're published. A coach can share a workout template with the team's other coaches; leaving the team stops sharing it.</li>
+  <li><strong>Check-ins</strong> are seen only by you and the coaches of that team — never teammates. You can change one for 3 days and delete it any time; leaving the team deletes your check-ins on it.</li>
+  <li><strong>Team records</strong> are worked out on each phone from races and meet results your teammates can already see, so your marks appear on your team's record board while you're on the team. A coach can also type in a record (a name, event, time and optional date) — for example an old school record, or yours, so it stays on the board after you leave. Those typed records are seen by everyone on that team and aren't linked to anyone's account; ask your coach to remove one. Coaches can share the board as an image with first names and last initials unless they turn on full names.</li>
+  <li><strong>Season reports</strong> gather what your coaches can already see about you over a season (predicted 5K, weekly miles you share, workouts done, check-ins, meet results). Only you and your team's coaches can open yours; a coach can share it as a PDF or image, and chooses whether check-ins are included.</li>
+  <li>Other people can find you by your exact @username or email address in order to send a friend request.</li>
+</ul>
 
-## Who can see it
+<h2>Where it is stored</h2>
+<p>You can sign in with your email address (a password or a one-time code), Sign in with Apple, or Google. With Apple or Google, PRISM receives only your name and email address from them — if you choose Apple's Hide My Email, that's a private relay address that forwards to you — and never your Apple or Google password.</p>
+<p>Account data is stored with <a href="https://supabase.com">Supabase</a>, our database and sign-in provider, and is sent over encrypted connections. If you connect Garmin, run summaries from Garmin are stored there too (see "Garmin" above). Access rules on the database limit each record to you and the people listed above. PRISM contains no advertising, analytics, or tracking software.</p>
+<p>Push notifications are delivered by Apple Push Notification service, so the text of a notification (for example, the name of the friend who commented and the first part of their comment) passes through Apple to reach your device. Notifications about check-ins never include the note, whether something hurts, or a reply's text — only who checked in or replied. Your weekly recap, streak and run reminders are scheduled on your device and never leave it.</p>
 
-- **Friends** you accept see your race activity, cheers, and comments in their feed.
-- **Teammates and coaches** see your team membership, training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you — coaches do not see them.
-- **Coaches only** see the run summaries you choose to share with their team, and whether you share them.
-- **Meet results** your coach records are seen by everyone on that team. A result becomes one of your races only if you choose to add it. Leaving the team deletes your meet results on it. Coaches can share a meet recap image; it shows first names and last initials unless the coach turns on full names.
-- **Training groups** (like "Varsity" or "JV") are set by your team's coaches. Everyone on the team can see the groups and who is in each. Leaving the team takes you out of its groups.
-- **Check-ins** are seen only by you and the coaches of that team — never teammates. You can change one for 3 days and delete it any time; leaving the team deletes your check-ins on it.
-- Other people can find you by your exact @username or email address in order to send a friend request.
+<h2>Deleting your data</h2>
+<p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
 
-## Where it is stored
+<h2>Children</h2>
+<p>PRISM is not directed at children under 13 and does not knowingly collect their information.</p>
 
-Account data is stored with [Supabase](https://supabase.com), our database and sign-in provider, and is sent over encrypted connections. Access rules on the database limit each record to you and the people listed above. PRISM contains no advertising, analytics, or tracking software.
+<h2>Changes and contact</h2>
+<p>PRISM is built by Grant Schultz and operated by Jeff Schultz, sole proprietor. If this policy changes, the new version will be posted here with a new effective date. Questions: <a href="mailto:grant@prismrunning.com">grant@prismrunning.com</a>.</p>
 
-Push notifications are delivered by Apple Push Notification service, so the text of a notification (for example, the name of the friend who commented and the first part of their comment) passes through Apple to reach your device. Your weekly recap, streak and run reminders are scheduled on your device and never leave it.
-
-## This website
-
-prismrunning.com uses no cookies, analytics, or tracking. It is hosted by GitHub Pages, which may log visitors' IP addresses for security. If you join the waitlist, we store your email address, which form you used, and when, with Supabase. We use it only to tell you about PRISM's launch and never share or sell it. To be removed, email us and we'll delete it.
-
-## Deleting your data
-
-You can delete your account at any time in the app: **Settings → your profile → Delete Account**. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Your data in Apple Health is never affected.
-
-## Children
-
-PRISM is not directed at children under 13 and does not knowingly collect their information.
-
-## Changes and contact
-
-If this policy changes, the new version will be posted here with a new effective date. Questions: [grantschultz091@gmail.com](mailto:grantschultz091@gmail.com).

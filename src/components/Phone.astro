@@ -1,4 +1,7 @@
 ---
+// A bare app screenshot: no fake bezel, no shadow, no glow. Corner radius is
+// 11% of the width (close to the iPhone screen's own corners) with a hairline
+// outline so the black status bar doesn't melt into the page.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -16,34 +19,25 @@ const { src, alt, width = 300, eager = false, class: className } = Astro.props;
   <Image
     src={src}
     alt={alt}
-    widths={[width, width * 2, width * 3]}
-    sizes={`(max-width: 480px) 72vw, ${width}px`}
+    widths={[width, width * 2, Math.min(width * 3, 1206)]}
+    sizes={`(max-width: 480px) 78vw, ${width}px`}
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
     format="webp"
-    quality={82}
+    quality={84}
   />
 </figure>
 
 <style>
   .phone {
     margin: 0;
-    width: min(var(--w), 72vw);
+    width: min(var(--w), 78vw);
     aspect-ratio: 1206 / 2622;
-    padding: calc(min(var(--w), 72vw) * 0.035);
-    border-radius: calc(min(var(--w), 72vw) * 0.17);
-    background: linear-gradient(145deg, #3a3a3c, #1c1c1e 40%, #2c2c2e);
-    box-shadow:
-      0 0 0 1px #000 inset,
-      0 0 0 1.5px #4a4a4c,
-      0 40px 80px -20px rgb(0 0 0 / 0.8),
-      0 0 120px -30px rgb(198 255 0 / 0.18);
-  }
-  .phone :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: calc(min(var(--w), 72vw) * 0.14);
+    border-radius: calc(min(var(--w), 78vw) * 0.11);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    overflow: hidden;
     background: #000;
   }
+  .phone :global(img) { width: 100%; height: 100%; object-fit: cover; }
 </style>

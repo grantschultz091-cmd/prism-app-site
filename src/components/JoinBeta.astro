@@ -1,0 +1,80 @@
+---
+// "Join the beta" in three steps. Desktop visitors get a QR code; on a phone
+// step 2 is the button. Anchored at #join so every header button lands here.
+import { site } from '../site.config';
+import CallToAction from './CallToAction.astro';
+import BetaQR from './BetaQR.astro';
+
+interface Props { title?: string; lede?: string; }
+const {
+  title = 'Join the beta',
+  lede = 'PRISM is free on TestFlight while it’s in beta. It takes about a minute.',
+} = Astro.props;
+---
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Public beta · iPhone</p>
+        <h2 id="join-title" class="display reveal">{title}</h2>
+        <p class="lede">{lede}</p>
+        <div class="cta"><CallToAction /></div>
+      </div>
+      <BetaQR />
+    </div>
+
+    <ol class="steps">
+      <li>
+        <span class="n num" aria-hidden="true">01</span>
+        <h3>Get TestFlight</h3>
+        <p>Apple’s free app for testing new apps. <a href={site.testFlightAppUrl}>Install it from the App Store</a>.</p>
+      </li>
+      <li>
+        <span class="n num" aria-hidden="true">02</span>
+        <h3>Open the PRISM invite</h3>
+        <p>
+          {site.betaOpen
+            ? <>On your iPhone, open <a href={site.testFlightUrl}>the beta link</a>, then tap Accept and Install.</>
+            : <>The beta is full right now. <a href={`mailto:${site.contactEmail}`}>Email us</a> and we’ll add you.</>}
+          {' '}Needs iOS {site.minimumIOS} or later.
+        </p>
+      </li>
+      <li>
+        <span class="n num" aria-hidden="true">03</span>
+        <h3>Open PRISM</h3>
+        <p>Connect Apple Health, add one recent race, and you’ll see your first prediction.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .join {
+    margin-top: var(--section);
+    padding: clamp(64px, 8vw, 104px) 0;
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+  h2 { margin-top: 14px; }
+  .lede { margin-top: 18px; }
+  .cta { margin-top: 28px; }
+  .steps {
+    list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .steps li { padding: 32px 32px 0 0; }
+  .steps li + li { padding-left: 32px; border-left: 1px solid var(--line); }
+  .n { display: block; font-size: 64px; font-weight: 700; line-height: 1; color: var(--text-4); letter-spacing: -0.03em; }
+  h3 { font-size: 20px; letter-spacing: -0.01em; line-height: 1.2; margin-top: 20px; }
+  .steps p { color: var(--text-2); margin-top: 8px; font-size: 17px; max-width: 30ch; }
+  .steps a { color: var(--text); }
+  @media (max-width: 760px) {
+    .head { display: block; }
+    .steps { grid-template-columns: 1fr; border-top: 0; }
+    .steps li, .steps li + li { padding: 24px 0; border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; }
+    .n { font-size: 32px; grid-row: span 2; }
+    h3 { margin-top: 0; }
+  }
+</style>

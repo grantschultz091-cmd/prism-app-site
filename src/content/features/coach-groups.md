@@ -3,7 +3,6 @@ title: Varsity, JV, distance. One team, many plans.
 eyebrow: Training groups & auto-complete
 audience: coach
 order: 4
-status: soon
 points:
   - Post workouts to everyone, a group, or chosen athletes
   - Workouts complete themselves when an athlete's run matches

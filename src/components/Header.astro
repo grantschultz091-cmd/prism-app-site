@@ -1,42 +1,44 @@
 ---
 import { site } from '../site.config';
+import Logo from './Logo.astro';
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const links = [
-  { href: '/#features', label: 'Features' },
+  { href: '/#app', label: 'The app' },
   { href: '/coaches', label: 'Coaches' },
   { href: '/science', label: 'How it works' },
   { href: '/support', label: 'Support' },
 ];
-const ctaLabel = { waitlist: 'Join the waitlist', testflight: 'Join the beta', appstore: 'Download' }[site.cta];
-const ctaHref = site.cta === 'waitlist' ? '/#waitlist' : site.cta === 'testflight' ? site.testFlightUrl : site.appStoreUrl;
+const cta = site.cta === 'appstore'
+  ? { href: site.appStoreUrl, label: 'Download' }
+  : { href: '/#join', label: 'Join the beta' };
 ---
 <header class="site-header">
   <nav class="wrap bar" aria-label="Main">
-    <a href="/" class="wordmark gradient-text" aria-label={`${site.name} home`}>PRISM</a>
+    <a href="/" class="home" aria-label={`${site.name} home`}><Logo size={28} /></a>
     <ul class="links">
       {links.map((l) => (
         <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
-    <a class="button small" href={ctaHref}>{ctaLabel}</a>
+    <a class="button small" href={cta.href}>{cta.label}</a>
   </nav>
 </header>
 
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    background: rgb(10 10 10 / 0.92);
     backdrop-filter: saturate(160%) blur(18px);
     -webkit-backdrop-filter: saturate(160%) blur(18px);
     border-bottom: 1px solid var(--divider);
     view-transition-name: site-header;
   }
   .bar { display: flex; align-items: center; gap: 24px; height: 64px; }
-  .wordmark { font: 800 22px/1 var(--font-display); letter-spacing: 0.02em; text-decoration: none; }
+  .home { text-decoration: none; display: inline-flex; }
   .links { display: flex; gap: 28px; list-style: none; margin: 0 0 0 auto; padding: 0; }
   .links a { color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
   .links a:hover, .links a[aria-current='page'] { color: var(--text); }
-  .button.small { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  .button.small { min-height: 38px; padding: 0 16px; font-size: 15px; }
   @media (max-width: 760px) {
     .links { display: none; }
     .button.small { margin-left: auto; }

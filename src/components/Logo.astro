@@ -1,0 +1,19 @@
+---
+// The PRISM pyramid (design/logo/prism-mark-lime.svg in the app repo) plus
+// the wordmark. The split line is drawn in the page background colour.
+interface Props { size?: number; }
+const { size = 26 } = Astro.props;
+---
+<span class="logo" style={`--s: ${size}px`}>
+  <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+    <polygon points="46.446,17.186 20.529,67.169 58.318,82.302" fill="#C6FF00" stroke="#C6FF00" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="46.446,17.186 58.318,82.302 82.661,55.611" fill="#C6FF00" stroke="#C6FF00" stroke-width="5" stroke-linejoin="round" />
+    <line x1="45.549" y1="12.267" x2="59.214" y2="87.221" stroke="#0A0A0A" stroke-width="3" />
+  </svg>
+  <span class="word">PRISM</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * 0.22); color: var(--text); }
+  .word { font: 700 calc(var(--s) * 0.74)/1 var(--font-display); letter-spacing: 0.04em; }
+</style>

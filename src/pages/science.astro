@@ -66,10 +66,12 @@ const toc = [
         <em>high</em>, depending on how many recent, relevant races back it.
       </p>
       <p>
-        The range under the number shows how settled the estimate is. With enough history it’s
-        built from how much your prediction has actually moved lately. With less, it’s a simple
-        band that’s wider at lower confidence. Either way, it’s a guide, <strong>not a
-        statistical margin of error</strong>, and the app says so.
+        The range is sized from how far real race results usually land from predictions like
+        this one: ±5% at high confidence, ±6% at moderate, ±8% at low. It gets wider when you’re
+        predicting a distance well beyond anything you’ve raced: ±12%, or ±19% past four times
+        your longest race. Tested on more than 15,000 past race results from a public UK dataset
+        (Blythe &amp; Király, 2016), ranges built this way held about 4 in 5 results. We haven’t yet
+        measured it on PRISM runners, so the app doesn’t show a percentage.
       </p>
       <p>
         “Why this number?” lists the races PRISM leaned on most, with plain notes like “Recent”
