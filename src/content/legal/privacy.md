@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What PRISM stores, where, who can see it, and how to delete it.
-effective: 2026-12-06
+effective: 2026-12-14
 ---
 
 <!-- Copied verbatim from the app repo docs/privacy.html (the copy the app links to). Keep the two in sync. -->
@@ -56,6 +56,7 @@ effective: 2026-12-06
 <p>You can sign in with your email address (a password or a one-time code), Sign in with Apple, or Google. With Apple or Google, PRISM receives only your name and email address from them — if you choose Apple's Hide My Email, that's a private relay address that forwards to you — and never your Apple or Google password.</p>
 <p>Account data is stored with <a href="https://supabase.com">Supabase</a>, our database and sign-in provider, and is sent over encrypted connections. If you connect Garmin, run summaries from Garmin are stored there too (see "Garmin" above). Access rules on the database limit each record to you and the people listed above. PRISM contains no advertising, analytics, or tracking software.</p>
 <p>Push notifications are delivered by Apple Push Notification service, so the text of a notification (for example, the name of the friend who commented and the first part of their comment) passes through Apple to reach your device. Notifications about check-ins never include the note, whether something hurts, or a reply's text — only who checked in or replied. Your weekly recap, streak and run reminders are scheduled on your device and never leave it.</p>
+<p>If PRISM crashes or freezes, iOS may hand it a crash report (which code was running when it stopped, plus your iPhone model, iOS version and region setting; not your runs, races or location). PRISM keeps the last five on your phone and never sends them on its own. They leave your phone only if you tap Share crash reports in Settings and choose where to send them.</p>
 
 <h2>Deleting your data</h2>
 <p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
