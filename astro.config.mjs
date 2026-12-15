@@ -11,5 +11,6 @@ export default defineConfig({
   // Compression drops the space between a line break and inline tags
   // like <strong>, gluing words together.
   compressHTML: false,
-  integrations: [sitemap()],
+  // /join is a coach's invite page: useless without a code, kept out of search.
+  integrations: [sitemap({ filter: (page) => !page.includes('/join') })],
 });

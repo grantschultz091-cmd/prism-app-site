@@ -1,0 +1,83 @@
+---
+// A coach's invite link: prismrunning.com/join#CODE (the app's share
+// sheet and QR code). The code is in the fragment so it never reaches the
+// server; this page reads it in the browser, shows it, and opens PRISM at
+// prismrun://join/CODE, where the athlete confirms the join.
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.config';
+
+const getUrl = site.cta === 'appstore' && site.appStoreUrl ? site.appStoreUrl : site.testFlightUrl;
+const getLabel = site.cta === 'appstore' ? 'Get PRISM on the App Store' : 'Get PRISM (free beta)';
+---
+<Layout title="Join your team" description="Your coach invited you to their team on PRISM.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="wrap narrow join">
+    <p class="eyebrow">Team invite</p>
+    <h1>Join your team on PRISM</h1>
+
+    <div class="code-card" id="with-code" hidden>
+      <p class="label">Team code</p>
+      <p class="code num" id="code"></p>
+      <button class="copy text-link" id="copy" type="button">Copy code</button>
+    </div>
+    <p class="lede" id="no-code" hidden>This link is missing its team code. Ask your coach to send the invite again, or for the six-character code.</p>
+
+    <ol class="steps">
+      <li>
+        <h2>Have PRISM?</h2>
+        <p>Tap Open in PRISM, then Join. Nothing happens until you tap Join.</p>
+        <a class="button" id="open" href="prismrun://join">Open in PRISM</a>
+      </li>
+      <li>
+        <h2>New to PRISM?</h2>
+        <p>Install it on your iPhone (iOS {site.minimumIOS} or later). Then come back to this page and tap Open in PRISM, or type the code on the Team step when you set up.</p>
+        <a class="button ghost" href={getUrl}>{getLabel}</a>
+      </li>
+    </ol>
+
+    <p class="fine">Joining shares your training status and workout completions with your team. Your coaches also see the check-ins you send them and the meet results they record. Weekly miles and run summaries are shared only if you turn them on. Coaches never see maps, routes, GPS or your goal races. <a class="text-link" href="/privacy">Privacy policy</a></p>
+  </section>
+</Layout>
+
+<script>
+  // Codes use 6 characters, no O/0/I/1 (TeamManager.generateInviteCode).
+  let raw = '';
+  try { raw = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase(); } catch { raw = ''; }
+  const code = /^[A-HJ-NP-Z2-9]{6}$/.test(raw) ? raw : null;
+  const withCode = document.getElementById('with-code');
+  const noCode = document.getElementById('no-code');
+  const open = document.getElementById('open') as HTMLAnchorElement | null;
+  if (code && withCode && open) {
+    document.getElementById('code')!.textContent = code;
+    withCode.hidden = false;
+    open.href = `prismrun://join/${code}`;
+    const copy = document.getElementById('copy') as HTMLButtonElement;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Couldn’t copy. Select the code above.';
+      }
+    });
+  } else if (noCode) {
+    noCode.hidden = false;
+  }
+</script>
+
+<style>
+  .join { padding-top: clamp(48px, 8vw, 96px); padding-bottom: var(--section); }
+  h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -0.04em; margin-top: 12px; }
+  .code-card {
+    margin-top: 32px; padding: 24px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--divider);
+  }
+  .label { color: var(--text-2); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .code { font-size: clamp(44px, 12vw, 64px); font-weight: 700; letter-spacing: 0.12em; color: var(--lime); margin-top: 8px; user-select: all; }
+  .copy { background: none; border: 0; padding: 0; margin-top: 8px; font: inherit; font-size: 15px; cursor: pointer; }
+  #no-code { margin-top: 24px; }
+  .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 32px; }
+  .steps h2 { font-size: 22px; }
+  .steps p { color: var(--text-2); font-size: 17px; margin: 8px 0 16px; max-width: 46ch; }
+  .fine { color: var(--text-3); font-size: 15px; margin-top: 48px; max-width: 60ch; }
+</style>

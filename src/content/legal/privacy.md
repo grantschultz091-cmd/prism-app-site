@@ -59,7 +59,7 @@ effective: 2026-12-14
 <p>If PRISM crashes or freezes, iOS may hand it a crash report (which code was running when it stopped, plus your iPhone model, iOS version and region setting; not your runs, races or location). PRISM keeps the last five on your phone and never sends them on its own. They leave your phone only if you tap Share crash reports in Settings and choose where to send them.</p>
 
 <h2>Deleting your data</h2>
-<p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, including any team you coach. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
+<p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above. A team you’re head coach of passes to its longest-serving assistant coach, with the workouts you posted on it, and they’re told; a team with no other coach is deleted, and the app tells you which before you confirm. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
 
 <h2>Children</h2>
 <p>PRISM is not directed at children under 13 and does not knowingly collect their information.</p>
