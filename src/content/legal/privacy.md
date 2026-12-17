@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What PRISM stores, where, who can see it, and how to delete it.
-effective: 2026-12-14
+effective: 2026-12-17
 ---
 
 <!-- Copied verbatim from the app repo docs/privacy.html (the copy the app links to). Keep the two in sync. -->
@@ -33,6 +33,8 @@ effective: 2026-12-14
   <li><strong>Account:</strong> your email address, first and last name, display name, and @username.</li>
   <li><strong>Running:</strong> races you log or import (name, distance, time, date), goal races and their prediction history, and your training status.</li>
   <li><strong>Social:</strong> friends, teams you join or coach, team workouts and completions, post-workout check-ins you send your coaches (effort, how you felt, soreness, whether something hurts, an optional note) and replies to them, meets your coach schedules and the results they record for you (event, time, place, or did not start / finish), training groups your coach puts you in, a 5K pace reference your coach sets for you (and an optional note), and cheers and comments on activities.</li>
+  <li><strong>Profile (all optional):</strong> up to three races you pin and a few words on each, a bib color, what you're "Running for", and whether you show a team and your next race.</li>
+  <li><strong>Safety:</strong> the people you block (with their name as you saw it), and reports you send: who and what you reported, the reason, your optional note, and a copy of the reported text as it was then (for a profile: the name, "Running for" line, pinned-race words and next race's name). If you report a check-in or a reply to one, that copy can include what it said about an injury or how someone felt.</li>
   <li><strong>Notifications:</strong> a record of activity that concerns you (who cheered or commented on your races, friend requests, workouts from your coach, check-ins your athletes send and replies to yours, meet results your coach records, and being made a coach) and whether you've seen it; which notifications you want; and, if you allow notifications, your device's push token.</li>
 </ul>
 <p>Some settings (widget choices, age-grading details, onboarding progress) and your shoes are kept only on your device.</p>
@@ -40,7 +42,9 @@ effective: 2026-12-14
 <h2>Who can see it</h2>
 <ul>
   <li><strong>Friends</strong> you accept see your race activity, cheers, and comments in their feed.</li>
-  <li><strong>Teammates and coaches</strong> see your team membership, training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you — coaches do not see them.</li>
+  <li><strong>Teammates and coaches</strong> see your team membership, training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you unless you choose to show your next one on your profile (below).</li>
+  <li><strong>Your profile</strong> (pinned races and your words on them, bib color, "Running for" line, and team name if you turn it on) is seen by your friends, your teammates and your coaches. If you show a team, your friends, and teammates and coaches on your other teams, see its name too. You can share your profile as an image; it never includes your team or next race.</li>
+  <li><strong>Your next race</strong> is off until you turn it on. Friends and teammates then see its name, distance and date through race day, never your goal time or predictions. Coaches of your teams don't see it on your profile, even if they're also your friend.</li>
   <li><strong>Coaches only</strong> see the run summaries you choose to share with their team, and whether you share them.</li>
   <li><strong>Meet results</strong> your coach records are seen by everyone on that team. A result becomes one of your races only if you choose to add it. Leaving the team deletes your meet results on it. Coaches can share a meet recap image; it shows first names and last initials unless the coach turns on full names.</li>
   <li><strong>Training groups</strong> (like "Varsity" or "JV") are set by your team's coaches. Everyone on the team can see the groups and who is in each. Leaving the team takes you out of its groups.</li>
@@ -49,6 +53,8 @@ effective: 2026-12-14
   <li><strong>Check-ins</strong> are seen only by you and the coaches of that team — never teammates. You can change one for 3 days and delete it any time; leaving the team deletes your check-ins on it.</li>
   <li><strong>Team records</strong> are worked out on each phone from races and meet results your teammates can already see, so your marks appear on your team's record board while you're on the team. A coach can also type in a record (a name, event, time and optional date) — for example an old school record, or yours, so it stays on the board after you leave. Those typed records are seen by everyone on that team and aren't linked to anyone's account; ask your coach to remove one. Coaches can share the board as an image with first names and last initials unless they turn on full names.</li>
   <li><strong>Season reports</strong> gather what your coaches can already see about you over a season (predicted 5K, weekly miles you share, workouts done, check-ins, meet results). Only you and your team's coaches can open yours; a coach can share it as a PDF or image, and chooses whether check-ins are included.</li>
+  <li><strong>Blocks</strong> are seen only by the person who made them; the other person isn't told. Blocking ends a friendship, hides your race posts, comments and cheers from each other, and deletes their comments and cheers on your races. It also hides your profile extras (pinned races, words, team and next race) from each other, even on a shared team. Otherwise it doesn't change what teammates and coaches can see there.</li>
+  <li><strong>Reports</strong> are read only by the people who run PRISM, to decide what to do. The person you report isn't told who reported them. If someone may be in danger, or the law requires it, a report may be shared with the authorities.</li>
   <li>Other people can find you by your exact @username or email address in order to send a friend request.</li>
 </ul>
 
@@ -59,7 +65,8 @@ effective: 2026-12-14
 <p>If PRISM crashes or freezes, iOS may hand it a crash report (which code was running when it stopped, plus your iPhone model, iOS version and region setting; not your runs, races or location). PRISM keeps the last five on your phone and never sends them on its own. They leave your phone only if you tap Share crash reports in Settings and choose where to send them.</p>
 
 <h2>Deleting your data</h2>
-<p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above. A team you’re head coach of passes to its longest-serving assistant coach, with the workouts you posted on it, and they’re told; a team with no other coach is deleted, and the app tells you which before you confirm. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
+<p>You can delete your account at any time in the app: <strong>Settings → your profile → Delete Account</strong>. This immediately and permanently deletes your account and everything listed above, except reports (below). A team you’re head coach of passes to its longest-serving assistant coach, with the workouts you posted on it, and they’re told; a team with no other coach is deleted, and the app tells you which before you confirm. Signing out removes your races and goal races from the device. Deleting your account also disconnects Garmin and deletes the Garmin runs PRISM stored. Your data in Apple Health and in your Garmin account is never affected.</p>
+<p>Deleting an account doesn't erase a report about it, so nobody can avoid a report by leaving. If you sent the report, your name and note are removed from it and the rest is kept. Reports are deleted 90 days after they're dealt with, and after 12 months at most, unless the law or an open safety case requires keeping more of it, or keeping it longer.</p>
 
 <h2>Children</h2>
 <p>PRISM is not directed at children under 13 and does not knowingly collect their information.</p>
