@@ -31,7 +31,7 @@ effective: 2026-12-21
 <h2>What your account stores</h2>
 <ul>
   <li><strong>Account:</strong> your email address, first and last name, display name, and @username.</li>
-  <li><strong>Running:</strong> races you log or import (name, distance, time, date), goal races and their prediction history, and your training status.</li>
+  <li><strong>Running:</strong> races you log or import (name, distance, time, date, and course type if you set one), goal races and their prediction history, and your training status.</li>
   <li><strong>Social:</strong> friends, teams you join or coach, team workouts and completions, post-workout check-ins you send your coaches (effort, how you felt, soreness, whether something hurts, an optional note) and replies to them, meets your coach schedules and the results they record for you (event, time, place, or did not start / finish), training groups your coach puts you in, a 5K pace reference your coach sets for you (and an optional note), and cheers and comments on activities.</li>
   <li><strong>Profile (all optional):</strong> up to three races you pin and a few words on each, a bib color, what you're "Running for", and whether you show a team and your next race.</li>
   <li><strong>Safety:</strong> the people you block (with their name as you saw it), and reports you send: who and what you reported, the reason, your optional note, and a copy of the reported text as it was then (for a profile: the name, "Running for" line, pinned-race words and next race's name). If you report a check-in or a reply to one, that copy can include what it said about an injury or how someone felt.</li>
@@ -41,9 +41,9 @@ effective: 2026-12-21
 
 <h2>Who can see it</h2>
 <ul>
-  <li><strong>Friends</strong> you accept see the races you log or import (name, distance, time, and date), including your race activity in their feed.</li>
+  <li><strong>Friends</strong> you accept see the races you log or import (name, distance, time, date, and course type if you set one), including your race activity in their feed.</li>
   <li><strong>Cheers and comments:</strong> a comment is seen by the person whose race it's on and by their friends, teammates and coaches, who may not be your friends. Only the person whose race it is sees who cheered; others see just the number of cheers.</li>
-  <li><strong>Teammates and coaches</strong> see your team membership, the races you log or import (name, distance, time, and date), training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you unless you choose to show your next one on your profile (below).</li>
+  <li><strong>Teammates and coaches</strong> see your team membership, the races you log or import (name, distance, time, date, and course type if you set one), training status, workout completions, and (if you opt in) weekly mileage. Goal races are private to you unless you choose to show your next one on your profile (below).</li>
   <li><strong>Your profile</strong> (pinned races and your words on them, bib color, "Running for" line, and team name if you turn it on) is seen by your friends, your teammates and your coaches. If you show a team, your friends, and teammates and coaches on your other teams, see its name too. You can share your profile as an image; it never includes your team or next race.</li>
   <li><strong>Your next race</strong> is off until you turn it on. Friends and teammates then see its name, distance and date through race day, never your goal time or predictions. Coaches of your teams don't see it on your profile, even if they're also your friend.</li>
   <li><strong>Coaches only</strong> see the run summaries you choose to share with their team, and whether you share them.</li>
