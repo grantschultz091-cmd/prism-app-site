@@ -10,7 +10,8 @@ import predict from '../assets/screens/predict.png';
 import goal from '../assets/screens/goal.png';
 import recorder from '../assets/screens/recorder.png';
 import home from '../assets/screens/home.png';
-import team from '../assets/screens/teamworkouts.png';
+import predictTab from '../assets/screens/predicttab.png';
+import team from '../assets/screens/teamtab.png';
 import you from '../assets/screens/you.png';
 import coach from '../assets/screens/coach.png';
 
@@ -20,7 +21,7 @@ import coach from '../assets/screens/coach.png';
 const chapters = [
   {
     shot: predict,
-    alt: 'PRISM’s Predict tab: a predicted 10K of 46:11 at 7:26 per mile, range 43:52 to 48:29, high confidence, with the races behind it.',
+    alt: 'PRISM’s Predict tab: a predicted 10K of 46:02 at 7:24 per mile, range 44:11 to 47:52, high confidence, with the races behind it.',
   },
   {
     shot: goal,
@@ -28,15 +29,15 @@ const chapters = [
   },
   {
     shot: recorder,
-    alt: 'Recording a run in PRISM: 3.37 miles at 7:26 per mile in 24:31, with a goal race pace of 7:05 per mile and a Pause button.',
+    alt: 'Recording a run in PRISM: 3.37 miles at 7:26 per mile in 24:31, with a goal race pace of 7:05 per mile, and Lap and Pause buttons.',
   },
 ];
 
 const tabs = [
-  { name: 'Home', line: 'Your streak, your week, and the people you run with.', shot: home, alt: 'PRISM’s Home tab with a five-week streak and a friend’s new 5K PR of 18:42 with 12 cheers.' },
-  { name: 'Predict', line: 'Every distance from 800m to the marathon, and why.', shot: predict, alt: 'The Predict tab: a 10K prediction of 46:11 with its range, confidence and the races behind it.' },
-  { name: 'Team', line: 'The week’s workouts from your coach, and who’s done them.', shot: team, alt: 'A team schedule: recovery run, six by 800 meters, tempo and long run, each with how many athletes finished it.' },
-  { name: 'You', line: 'Your records, your runs, and how this week compares.', shot: you, alt: 'The You tab for sample runner Riley Carter: personal records, a five-week streak, 26.6 miles this week and a 12-week mileage chart.' },
+  { name: 'Home', line: 'Your number, whether today’s run moved it, and your week.', shot: home, alt: 'PRISM’s Home tab for sample runner Riley Carter: a predicted 5K of 18:21, 14.8 of 35 miles this week, today’s 4.8 mile run, tomorrow’s tempo and a goal race in 22 days.' },
+  { name: 'Predict', line: 'Every distance from 800m to the marathon, and why.', shot: predictTab, alt: 'The Predict tab: a 10K prediction of 38:34, range 36:39 to 40:30, moderate confidence, with the races behind it.' },
+  { name: 'Team', line: 'Your coach’s week, checked off as you run it.', shot: team, alt: 'The Team tab for Riverside XC: this week’s recovery run, six by 800 meters, tempo and long run, with the recovery run checked off.' },
+  { name: 'You', line: 'Your records, your runs, and how this week compares.', shot: you, alt: 'The You tab for sample runner Riley Carter: race times worn as bibs, a 16-week streak, training status and a 12-week mileage chart.' },
 ];
 
 const more = [
@@ -157,13 +158,13 @@ const schema = {
     <p class="eyebrow">The science</p>
     <h2 id="science-title" class="display reveal">Honest numbers, shown with their work.</h2>
     <div class="figure">
-      <p class="big num" aria-label="Predicted 10K: 46 minutes 11 seconds">46:11</p>
-      <p class="range num">Predicted 10K · range 43:52–48:29 · high confidence</p>
+      <p class="big num" aria-label="Predicted 10K: 46 minutes 2 seconds">46:02</p>
+      <p class="range num">Predicted 10K · range 44:11–47:52 · high confidence</p>
     </div>
     <ol class="notes">
       <li><h3>A range, not a promise</h3><p>Every prediction comes with the window your race will most likely land in. Fewer or older races, or a distance you’ve never raced, make the window wider.</p></li>
       <li><h3>Confidence you can read</h3><p>High, moderate or low, from how many recent races sit near the distance you’re looking at.</p></li>
-      <li><h3>“Why this prediction”</h3><p>Every prediction lists the races PRISM leaned on. A race from three months ago counts half as much as one from today.</p></li>
+      <li><h3>“Why this prediction”</h3><p>Every prediction lists the races PRISM leaned on. A race from 100 days ago counts half as much as one from today.</p></li>
     </ol>
     <a class="text-link" href="/science">How PRISM predicts your races <span aria-hidden="true">→</span></a>
   </section>
@@ -178,7 +179,7 @@ const schema = {
       </p>
       <a class="text-link" href="/coaches">See coach tools <span aria-hidden="true">→</span></a>
     </div>
-    <Phone src={coach} alt="The coach view: two athletes need you, one reporting a sharp left shin after a recovery run, another rating an easy day 9 out of 10 effort." width={300} />
+    <Phone src={coach} alt="The coach’s Needs a look list: two athletes at the top, one reporting a sharp left shin after a recovery run, another rating an easy day 9 out of 10 effort." width={300} />
   </section>
 
   <JoinBeta />

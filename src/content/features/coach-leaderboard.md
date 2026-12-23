@@ -9,4 +9,4 @@ points:
   - Fastest, mileage, workouts and PRs
   - Mileage only for athletes who opt in
 ---
-Rank your team by fastest race, mileage, workouts completed, and PRs. Every race is converted to a 5K equivalent so everyone can be compared.
+Rank your team by fastest race, mileage, workouts completed, and PRs. Races from 3000m up in the last 12 months are converted to a 5K equivalent so they can be compared.

@@ -34,22 +34,29 @@ const toc = [
     <section id="predictions">
       <h2>Predictions start with your races</h2>
       <p>
-        Every race you log becomes a prediction for the distance you’re looking at, using
-        <strong>Riegel’s formula</strong>, the long-standing rule that time grows a little faster
-        than distance:
+        Every race you log becomes a prediction for the distance you’re looking at. The starting
+        point is <strong>Riegel’s formula</strong>, the long-standing rule that time grows a little
+        faster than distance:
       </p>
-      <p class="formula num" aria-label="T2 equals T1 times the quantity D2 over D1, to the power 1.06">
-        T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup>
+      <p class="formula num" aria-label="T2 equals T1 times the quantity D2 over D1, to the power k">
+        T₂ = T₁ × (D₂ ÷ D₁)<sup>k</sup>
+      </p>
+      <p>
+        Riegel used one <em>k</em>, 1.06, for every distance. Real race careers don’t fit one
+        number, so PRISM uses four, from 1.07 between the 5K and the half to about 1.16 at the
+        short and long ends. Slower runners fade a little more as the distance grows, and PRISM
+        allows for that too.
       </p>
       <p>PRISM then blends those per-race predictions, giving each one a weight:</p>
       <ul>
         <li>
-          <strong>Recency.</strong> A race loses half its weight every 90 days. Today’s race counts
-          fully, three months ago counts half, six months ago a quarter.
+          <strong>Recency.</strong> A race loses half its weight every 100 days.
         </li>
         <li>
-          <strong>Similar distance.</strong> A 10K says more about your half marathon than an 800m
-          does, so races far from the target distance count for less.
+          <strong>Similar distance.</strong> Races near the target distance count for much more.
+        </li>
+        <li>
+          <strong>Bad days.</strong> A race well off your others counts for less.
         </li>
         <li>
           <strong>Plausibility.</strong> A result faster than any human has ever run, or slower than
@@ -66,12 +73,17 @@ const toc = [
         <em>high</em>, depending on how many recent, relevant races back it.
       </p>
       <p>
-        The range is sized from how far real race results usually land from predictions like
-        this one: ±5% at high confidence, ±6% at moderate, ±8% at low. It gets wider when you’re
-        predicting a distance well beyond anything you’ve raced: ±12%, or ±19% past four times
-        your longest race. Tested on more than 15,000 past race results from a public UK dataset
-        (Blythe &amp; Király, 2016), ranges built this way held about 4 in 5 results. We haven’t yet
-        measured it on PRISM runners, so the app doesn’t show a percentage.
+        The range starts at ±4% at high confidence, ±5% at moderate and ±7.5% at low. It’s at least
+        ±8% for marathons and for distances you haven’t raced, and ±12% past four times the nearest
+        one. It widens further for slower runners and when your last race was over a year ago. If all
+        your races are cross-country or trail, it’s ±19%.
+      </p>
+      <p>
+        We tested it on 56,000 past results from a public UK dataset (Blythe &amp; Király, 2016), from
+        runners we hadn’t used to build it. They’re mostly UK club runners, so it says less about US
+        high school and cross-country runners. Ranges built this way held more than 4 in 5 overall, and
+        just under 4 in 5 for marathons predicted from a half or shorter. We haven’t yet measured it
+        on enough PRISM runners, so the app doesn’t show a percentage.
       </p>
       <p>
         “Why this prediction” lists the races PRISM leaned on most, with plain notes like “Recent”
@@ -113,7 +125,7 @@ const toc = [
           seconds.
         </p>
       </div>
-      <Phone src={whatif} alt="The What-if lab showing a 10K prediction 1:47 slower in 82 degree, humid conditions than in ideal ones." width={240} />
+      <Phone src={whatif} alt="The What-if lab showing a 10K prediction 1:46 slower in 82 degree, humid, windy conditions on a rolling course than in ideal ones." width={240} />
     </section>
 
     <section id="status" class="with-shot">
@@ -130,7 +142,7 @@ const toc = [
           Williams et al., 2016), which smooth out one unusually big or small day.
         </p>
       </div>
-      <Phone src={trainingload} alt="The Training Load screen explaining recent load, typical load and how confident PRISM is." width={240} />
+      <Phone src={trainingload} alt="The Training screen: last week 12% above a typical week, a 12-week mileage chart and what it means." width={240} />
     </section>
 
     <section id="age-grading">
